@@ -1,6 +1,5 @@
 'use client';
 import { cn } from '@/lib/utils';
-import { useTheme } from 'next-themes';
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
@@ -18,7 +17,8 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
   } | null>(null);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    const container = containerRef.current;
+    if (!container) return;
 
     const SEPARATION = 150;
     const AMOUNTX = 40;
@@ -44,8 +44,9 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
     renderer.setClearColor(scene.fog.color, 0);
 
     // Key fix for clickability
-    renderer.domElement.style.pointerEvents = "none";
-    containerRef.current.appendChild(renderer.domElement);
+  const domElement = renderer.domElement;
+  domElement.style.pointerEvents = "none";
+  container.appendChild(domElement);
 
     // === FORCE WHITE COLOR ===
     // (255,255,255) for all dots
@@ -81,8 +82,8 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
     const points = new THREE.Points(geometry, material);
     scene.add(points);
 
-    let count = 0;
-    let animationId: number;
+  let count = 0;
+  let animationId: number = 0;
 
     const animate = () => {
       animationId = requestAnimationFrame(animate);
@@ -111,7 +112,7 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
       renderer.setSize(window.innerWidth, window.innerHeight);
     };
 
-    window.addEventListener('resize', handleResize);
+  window.addEventListener('resize', handleResize);
     animate();
 
     sceneRef.current = {
@@ -138,8 +139,9 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
           }
         });
         sceneRef.current.renderer.dispose();
-        if (containerRef.current && sceneRef.current.renderer.domElement) {
-          containerRef.current.removeChild(sceneRef.current.renderer.domElement);
+        // use the captured container and domElement references to avoid ref staleness
+        if (container && domElement && container.contains(domElement)) {
+          container.removeChild(domElement);
         }
       }
     };

@@ -14,8 +14,8 @@ export async function uploadFileToPinata(file: File): Promise<string> {
   const response = await fetch(url, {
     method: 'POST',
     headers: {
-      'pinata_api_key': PINATA_API_KEY,
-      'pinata_secret_api_key': PINATA_API_SECRET,
+      'pinata_api_key': PINATA_API_KEY as string,
+      'pinata_secret_api_key': PINATA_API_SECRET as string,
     },
     body: formData,
   });
@@ -28,15 +28,15 @@ export async function uploadFileToPinata(file: File): Promise<string> {
   return result.IpfsHash;
 }
 
-export async function uploadJsonToPinata(json: any): Promise<string> {
+export async function uploadJsonToPinata(json: Record<string, unknown>): Promise<string> {
   const url = `https://api.pinata.cloud/pinning/pinJSONToIPFS`;
 
   const response = await fetch(url, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'pinata_api_key': PINATA_API_KEY,
-      'pinata_secret_api_key': PINATA_API_SECRET,
+      'pinata_api_key': PINATA_API_KEY as string,
+      'pinata_secret_api_key': PINATA_API_SECRET as string,
     },
     body: JSON.stringify({ pinataContent: json }),
   });
