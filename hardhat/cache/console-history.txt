@@ -1,0 +1,4 @@
+const signer = (await ethers.getSigners())[0];
+console.log(code.length > 2 ? 'contract code present' : 'no contract code');
+const code = await ethers.provider.getCode(addr);
+const addr = "0xF0e386231D00F2Ec179ca3B266D6DDacC4EAC9c3";
